@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-resolved-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KudoKit privacy policy. Learn how KudoKit uses Strava data and anonymized TelemetryDeck metrics with a privacy-first approach.">
+  <meta name="theme-color" content="#FC4C02">
+  <title>Privacy Policy | KudoKit</title>
+  <link rel="icon" href="../assets/icn_default.webp">
+  <link rel="apple-touch-icon" href="../assets/icn_default.webp">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      var mode = "auto";
+      try {
+        mode = localStorage.getItem("kudokit-theme") || "auto";
+      } catch (error) {}
+      if (mode !== "auto" && mode !== "light" && mode !== "dark") {
+        mode = "auto";
+      }
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = mode === "auto" ? (prefersDark ? "dark" : "light") : mode;
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      document.documentElement.dataset.theme = mode;
+      document.documentElement.dataset.resolvedTheme = resolved;
+      if (themeMeta) {
+        themeMeta.setAttribute("content", resolved === "dark" ? "#111111" : "#FC4C02");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../index.html" aria-label="KudoKit home">
+        <span class="icon-pair header-icon" aria-hidden="true">
+          <img class="icon-light" src="../assets/icn_default.webp" alt="">
+          <img class="icon-dark" src="../assets/icn_dark.webp" alt="">
+        </span>
+        <span>KudoKit</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Theme selection">
+        <div class="theme-toggle" role="group" aria-label="Theme preference">
+          <button type="button" data-theme-choice="auto">Auto</button>
+          <button type="button" data-theme-choice="light">Light</button>
+          <button type="button" data-theme-choice="dark">Dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="privacy-hero section-shell" aria-labelledby="privacy-title">
+      <p class="eyebrow">Privacy Policy</p>
+      <h1 id="privacy-title">Privacy first, by design.</h1>
+      <p class="privacy-summary">We only store data needed to power the app, keep usage metrics anonymized, and do not sell your personal information.</p>
+      <p class="policy-updated">Last updated: June 17, 2026</p>
+    </section>
+
+    <section class="privacy-content section-shell" aria-label="Privacy policy details">
+      <article class="policy-section">
+        <h2>What KudoKit Accesses</h2>
+        <p>KudoKit uses the Strava API to provide its core features. When you connect Strava, the app accessess your Strava account and activity data. Your Strava data stays locally on device, is not sold, shared for advertising, or used to build unrelated user profiles.</p>
+      </article>
+
+      <article class="policy-section">
+        <h2>Strava</h2>
+        <p>Your use of Strava-connected features is also governed by Strava's own terms and privacy practices. You can review Strava's privacy policy and API terms here:</p>
+        <ul>
+          <li><a href="https://www.strava.com/legal/privacy">Strava Privacy Policy</a></li>
+          <li><a href="https://www.strava.com/legal/api">Strava API Agreement</a></li>
+        </ul>
+      </article>
+
+      <article class="policy-section">
+        <h2>Usage Metrics</h2>
+        <p>KudoKit uses TelemetryDeck for anonymized usage metrics. These metrics help us understand broad app usage patterns, feature reliability, and where the app needs improvement.</p>
+        <p>TelemetryDeck metrics are intended to be privacy-preserving and are not used to identify you personally. You can read more in the <a href="https://telemetrydeck.com/privacy/">TelemetryDeck Privacy Policy</a>.</p>
+      </article>
+
+      <article class="policy-section">
+        <h2>Contact</h2>
+        <p>For privacy questions or data requests, contact <a href="mailto:jaydeepmjoshi+kudokit@gmail.com">jaydeepmjoshi+kudokit@gmail.com</a>.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="icon-pair footer-icon" aria-hidden="true">
+        <img class="icon-light" src="../assets/icn_default.webp" alt="">
+        <img class="icon-dark" src="../assets/icn_dark.webp" alt="">
+      </span>
+      <span>KudoKit</span>
+    </div>
+    <p class="footer-copyright">&copy; 2026 KudoKit. All rights reserved.</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://itwenty.me/about">About</a>
+      <a href="mailto:jaydeepmjoshi+kudokit@gmail.com">Contact us</a>
+      <a href="/privacy" aria-current="page">Privacy</a>
+    </nav>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
