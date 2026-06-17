@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-resolved-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KudoKit is an iOS app to easily merge your Strava activities with a beautiful Liquid Glass design.">
+  <meta name="theme-color" content="#FC4C02">
+  <title>KudoKit</title>
+  <link rel="icon" href="assets/icn_default.webp">
+  <link rel="apple-touch-icon" href="assets/icn_default.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var mode = "auto";
+      try {
+        mode = localStorage.getItem("kudokit-theme") || "auto";
+      } catch (error) {}
+      if (mode !== "auto" && mode !== "light" && mode !== "dark") {
+        mode = "auto";
+      }
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var resolved = mode === "auto" ? (prefersDark ? "dark" : "light") : mode;
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      document.documentElement.dataset.theme = mode;
+      document.documentElement.dataset.resolvedTheme = resolved;
+      if (themeMeta) {
+        themeMeta.setAttribute("content", resolved === "dark" ? "#111111" : "#FC4C02");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html" aria-label="KudoKit home">
+        <span class="icon-pair header-icon" aria-hidden="true">
+          <img class="icon-light" src="assets/icn_default.webp" alt="">
+          <img class="icon-dark" src="assets/icn_dark.webp" alt="">
+        </span>
+        <span>KudoKit</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Theme selection">
+        <div class="theme-toggle" role="group" aria-label="Theme preference">
+          <button type="button" data-theme-choice="auto">Auto</button>
+          <button type="button" data-theme-choice="light">Light</button>
+          <button type="button" data-theme-choice="dark">Dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="icon-pair hero-icon" aria-hidden="true">
+          <img class="icon-light" src="assets/icn_default.webp" alt="">
+          <img class="icon-dark" src="assets/icn_dark.webp" alt="">
+        </span>
+        <h1 id="hero-title">KudoKit</h1>
+        <p class="hero-slogan">Easiest way to merge your Strava activities</p>
+        <a class="app-store-button" href="https://apps.apple.com/app/id6774253594" aria-label="Download KudoKit on the App Store">
+          <svg class="apple-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M17.5 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.8-1.1-2.8-3.3ZM15.4 6.5c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-.9 2.8.9.1 2-.5 2.6-1.2Z"></path>
+          </svg>
+          <span class="app-store-text">
+            <span class="download-kicker">Download on the</span>
+            <span>App Store</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero-visual" aria-label="KudoKit app screenshots">
+        <figure class="phone-frame hero-phone hero-phone-main">
+          <img class="shot-light" src="assets/activities_light.webp" alt="KudoKit recent activities in light mode">
+          <img class="shot-dark" src="assets/activities.webp" alt="KudoKit recent activities in dark mode">
+        </figure>
+        <figure class="phone-frame hero-phone hero-phone-side">
+          <img src="assets/merge_preview.webp" alt="KudoKit merge preview screen">
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature-section feature-merge" aria-labelledby="merge-title">
+      <div class="feature-inner">
+        <div class="feature-copy">
+          <h2 id="select-title">Select</h2>
+          <p>KudoKit shows 50 of your most recent Strava activities on launch. Select up to 10 activities to merge.</p>
+        </div>
+        <figure class="phone-frame feature-phone">
+          <img src="assets/activities_selected.webp" alt="Selected activities ready to merge in KudoKit">
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature-section feature-edit" aria-labelledby="edit-title">
+      <div class="feature-inner feature-inner-reverse">
+        <div class="feature-copy">
+          <h2 id="preview-title">Preview & Edit</h2>
+          <p>Preview key metrics like distance and duration before merging. Select data streams to include from each workout. Set the sport type and start time of merged workout for total control.</p>
+        </div>
+        <figure class="phone-frame feature-phone">
+          <img src="assets/merge_preview.webp" alt="Merge Preview screen in KudoKit">
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature-section feature-glass" aria-labelledby="glass-title">
+      <div class="feature-inner">
+        <div class="feature-copy">
+          <h2 id="merge-title">Merge</h2>
+          <p>Happy with what you see? Simply tap Merge and let KudoKit work it's magic! The app will create a FIT file with combined data from all selected workouts and upload it to Strava. It can't get any easier.</p>
+        </div>
+        <figure class="phone-frame feature-phone">
+          <img src="assets/merge_success.webp" alt="Merge S">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="icon-pair footer-icon" aria-hidden="true">
+        <img class="icon-light" src="assets/icn_default.webp" alt="">
+        <img class="icon-dark" src="assets/icn_dark.webp" alt="">
+      </span>
+      <span>KudoKit</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://itwenty.me/about">About</a>
+      <a href="mailto:jaydeepmjoshi+kudokit@gmail.com">Contact us</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
